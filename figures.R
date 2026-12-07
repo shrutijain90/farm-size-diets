@@ -18,7 +18,7 @@ setwd('/Users/shrutijain/Library/CloudStorage/OneDrive-UniversiteitLeiden/data/f
 year_end   <- 2050
 size_scn_pick   <- "variable" # same/variable/consolidate/fragment
 rcp_pick   <- 7.0         # 2.6/7
-lib_pick   <- "low"       # low/high
+lib_pick   <- "med"       # low/med/high
 
 # 3-category plots
 fs_levels    <- c("Small","Medium","Large")

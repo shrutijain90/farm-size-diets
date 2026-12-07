@@ -52,12 +52,17 @@ def calc_num_farms(df, crop_code):
     df_grouped['yield_t_ha'] = df_grouped['supply'] / df_grouped['area_ha']
     df_grouped = df_grouped.fillna(0)
 
+    df_grouped['RCP'] = df_grouped['RCP'].astype(float)
+    df_grouped['year'] = df_grouped['year'].astype(int)
+    yield_df['year'] = yield_df['year'].astype(int)
+
     df_grouped = df_grouped.merge(yield_df.rename(columns={'yield_t_ha': 'yield_t_ha_expected'}))
     df_grouped.loc[(df_grouped['yield_t_ha']==0), 'yield_t_ha'] = df_grouped['yield_t_ha'].mean()
     df_grouped['yield_factor'] = df_grouped['yield_t_ha_expected'] / df_grouped['yield_t_ha']
 
     df = df.merge(df_grouped[['abbreviation', 'year', 'IMPACT_code', 
                               'diet_scn', 'RCP', 'lib_scn', 'yield_factor']])
+    
     df['yield_t_ha'] = df['yield_t_ha'] * df['yield_factor']
     df = df.drop('yield_factor', axis=1)
     df['area_ha'] = df['supply'] / df['yield_t_ha']
@@ -93,7 +98,7 @@ if __name__ == '__main__':
     ### Scenarios ###
     scen_diet = ['BMK', 'FLX', 'PSC', 'VEG', 'VGN']  
     scen_clim = ['7'] #2.6
-    scen_lib = ['low'] #'high'
+    scen_lib = ['med'] #'low', 'high'
     scen_list = list(itertools.product(*[scen_diet, scen_clim, scen_lib]))
     crop_codes = ['jwhea', 'jrice',  'jmaiz', 'jbarl', 'jmill', 'jsorg', 'jocer', 
                   'jcass', 'jpota', 'jyams', 'jswpt', 'jorat', 
@@ -130,8 +135,8 @@ if __name__ == '__main__':
             df = calc_num_farms(df, crop_code)
             df['size_scn'] = size_scen
                 
-            df.to_parquet(f'../../data/farm_size/outputs/supply_by_farm_size_{crop_code}_{size_scen}.parquet.gzip', 
-                                               index=False, compression='gzip')
+            df.to_parquet(f'../../data/farm_size/outputs/supply_by_farm_size_{crop_code}_{size_scen}.parquet', 
+                                               index=False, compression='snappy')
     
             
             df = trade_output_all[(trade_output_all['IMPACT_code']==crop_code)
@@ -143,6 +148,6 @@ if __name__ == '__main__':
             df['trade'] = df['trade'] * 1000 # to convert from 1000 tons to tons
             df['size_scn'] = size_scen
             
-            df.to_parquet(f'../../data/farm_size/outputs/trade_by_farm_size_{crop_code}_{size_scen}.parquet.gzip', index=False, compression='gzip')
+            df.to_parquet(f'../../data/farm_size/outputs/trade_by_farm_size_{crop_code}_{size_scen}.parquet', index=False, compression='snappy')
 
     
