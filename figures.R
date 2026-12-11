@@ -628,7 +628,13 @@ p_global_prod
 
 ggsave(paste0("total_production_", size_scn_pick, "_", year_end, ".png"), p_global_prod, width = 10.5, height = 6, dpi = 300)
 
-
+# ggsave(
+#   paste0("total_production_", size_scn_pick, "_", year_end, ".svg"),
+#   plot = p_global_prod,
+#   width = 10.5,
+#   height = 6,
+#   device = "svg"
+# )
 
 #######################################################################################
 ########################### GLOBAL PRODUCTION by FOOD #################################
@@ -1048,6 +1054,8 @@ p_prod_vol_size <- plot_volume_grid(df, "prod")
 p_prod_vol_size
 ggsave(paste0("range_prod_vol_small_large_", size_scn_pick, "_", year_end, ".png"),
        p_prod_vol_size, width = 8, height = 11, dpi = 300)
+# ggsave(paste0("range_prod_vol_small_large_", size_scn_pick, "_", year_end, ".svg"),
+#        p_prod_vol_size, width = 8, height = 11, device = "svg")
 
 p_exp_vol_size <- plot_volume_grid(df, "exp")
 p_exp_vol_size
@@ -1162,6 +1170,8 @@ p_cons_share = plot_share_grid(df, "cons")
 p_cons_share
 ggsave(paste0("range_cons_share_small_large_", size_scn_pick, "_", year_end, ".png"),
        p_cons_share, width = 8, height = 10, dpi = 300)
+# ggsave(paste0("range_cons_share_small_large_", size_scn_pick, "_", year_end, ".svg"),
+#        p_cons_share, width = 8, height = 10, device = "svg")
 
 p_prod_share = plot_share_grid(df, "prod")
 p_prod_share
@@ -1295,7 +1305,8 @@ ggsave(paste0("boxplot_cons_change_", size_scn_pick, "_", year_end, ".png"), p_c
 p_prod <- plot_boxplot_change(df_country, "prod")
 p_prod
 ggsave(paste0("boxplot_prod_change_", size_scn_pick, "_", year_end, ".png"), p_prod, width = 10, height = 6, dpi = 300)
-
+# ggsave(paste0("boxplot_prod_change_", size_scn_pick, "_", year_end, ".svg"),
+#        p_prod, width = 10, height = 6, device = "svg")
 
 
 #######################################################################################
